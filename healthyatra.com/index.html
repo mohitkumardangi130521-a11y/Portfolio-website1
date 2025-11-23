@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthyatra - Your Complete Healthcare Solution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .emergency-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                        <span class="text-2xl">🏥</span>
+                    </div>
+                    <h1 class="text-2xl font-bold">Healthyatra</h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#services" class="hover:text-blue-200 transition-colors">Services</a>
+                    <a href="#emergency" class="hover:text-blue-200 transition-colors">Emergency</a>
+                    <a href="#downloads" class="hover:text-blue-200 transition-colors">Downloads</a>
+                    <a href="#contact" class="hover:text-blue-200 transition-colors">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="container mx-auto px-6 py-8">
+        <section class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Your Complete Healthcare Solution</h2>
+            <p class="text-xl text-gray-600 mb-8">Book appointments, consult doctors, order medicines, and access emergency services - all in one place</p>
+        </section>
+
+        <!-- Login/Signup Section -->
+        <section class="mb-12">
+            <h3 class="text-2xl font-bold text-center text-gray-800 mb-8">Access Your Account</h3>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Patient Login -->
+                <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">👤</span>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-800">Patient Portal</h4>
+                    </div>
+                    <div class="space-y-4">
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+                            Patient Login
+                        </button>
+                        <button class="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold py-3 px-6 rounded-lg transition-colors">
+                            Patient Signup
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Doctor Login -->
+                <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">👨‍⚕️</span>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-800">Doctor Portal</h4>
+                    </div>
+                    <div class="space-y-4">
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+                            Doctor Login
+                        </button>
+                        <button class="w-full border-2 border-green-600 text-green-600 hover:bg-green-50 font-semibold py-3 px-6 rounded-lg transition-colors">
+                            Doctor Signup
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="mb-12">
+            <h3 class="text-2xl font-bold text-center text-gray-800 mb-8">Our Services</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Appointment Booking -->
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover text-center">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📅</span>
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">Book Appointment</h4>
+                    <p class="text-gray-600 text-sm mb-4">Schedule consultations with top doctors</p>
+                    <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-lg transition-colors" onclick="showDoctorSelection()">
+                        Book Now
+                    </button>
+                </div>
+
+                <!-- Video Call -->
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover text-center">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📹</span>
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">Video Consultation</h4>
+                    <p class="text-gray-600 text-sm mb-4">Connect with doctors via video call</p>
+                    <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg transition-colors" onclick="startVideoCall()">
+                        Start Call
+                    </button>
+                </div>
+
+                <!-- Medical Tests -->
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover text-center">
+                    <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🧪</span>
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">Medical Tests</h4>
+                    <p class="text-gray-600 text-sm mb-4">Book lab tests and health checkups</p>
+                    <button class="w-full bg-teal-600 hover:bg-teal-700 text-white py-2 px-4 rounded-lg transition-colors" onclick="showTestOptions()">
+                        Book Test
+                    </button>
+                </div>
+
+                <!-- Medicine Order -->
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover text-center">
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">💊</span>
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">Order Medicine</h4>
+                    <p class="text-gray-600 text-sm mb-4">Get medicines delivered to your door</p>
+                    <button class="w-full bg-orange-600 hover:bg-orange-700 text-white py-2 px-4 rounded-lg transition-colors" onclick="showMedicineOptions()">
+                        Order Now
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Section -->
+        <section id="emergency" class="mb-12">
+            <div class="bg-red-50 border-2 border-red-200 rounded-lg p-8">
+                <h3 class="text-2xl font-bold text-center text-red-800 mb-8 emergency-pulse">🚨 Emergency Services</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Ambulance Booking -->
+                    <div class="bg-white rounded-lg shadow-lg p-6 border-2 border-red-200">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-3xl">🚑</span>
+                            </div>
+                            <h4 class="text-xl font-semibold text-red-800">Ambulance Booking</h4>
+                            <p class="text-gray-600 mt-2">Quick ambulance service for emergencies</p>
+                        </div>
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition-colors emergency-pulse" onclick="showAmbulanceBooking()">
+                            Book Ambulance Now
+                        </button>
+                    </div>
+
+                    <!-- AI Emergency Chatbot -->
+                    <div class="bg-white rounded-lg shadow-lg p-6 border-2 border-red-200">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-3xl">🤖</span>
+                            </div>
+                            <h4 class="text-xl font-semibold text-red-800">AI Emergency Assistant</h4>
+                            <p class="text-gray-600 mt-2">Get immediate help and guidance</p>
+                        </div>
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition-colors" onclick="openEmergencyChat()">
+                            Chat with AI Assistant
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Downloads Section -->
+        <section id="downloads" class="mb-12">
+            <h3 class="text-2xl font-bold text-center text-gray-800 mb-8">Download Reports & Prescriptions</h3>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Medical Reports -->
+                <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">📋</span>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-800">Medical Reports</h4>
+                        <p class="text-gray-600 mt-2">Download your test results and medical reports</p>
+                    </div>
+                    <button onclick="showMedicalReports()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+                        View & Download Reports
+                    </button>
+                </div>
+
+                <!-- Doctor Prescriptions -->
+                <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">📝</span>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-800">Doctor Prescriptions</h4>
+                        <p class="text-gray-600 mt-2">Access and download your prescriptions</p>
+                    </div>
+                    <button onclick="showPrescriptions()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+                        View & Download Prescriptions
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Doctor Appointment Modal -->
+    <div id="doctorModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="bg-purple-600 text-white p-4 rounded-t-lg">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold">📅 Book Appointment with Doctor</h3>
+                        <button onclick="closeDoctorModal()" class="text-white hover:text-gray-200">
+                            <span class="text-xl">×</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Cardiologist -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="text-center mb-4">
+                                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <span class="text-2xl">❤️</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-800">Dr. Rajesh Kumar</h4>
+                                <p class="text-sm text-gray-600">Cardiologist</p>
+                                <p class="text-xs text-gray-500">15+ years experience</p>
+                                <div class="flex items-center justify-center mt-2">
+                                    <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                    <span class="text-xs text-gray-500 ml-1">(4.9)</span>
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-3">
+                                <p>• Heart Disease Specialist</p>
+                                <p>• Cardiac Surgery Expert</p>
+                                <p class="font-semibold text-purple-600 mt-2">₹800 consultation</p>
+                            </div>
+                            <button onclick="bookAppointment('Dr. Rajesh Kumar', 'Cardiologist')" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded text-sm">
+                                Book Appointment
+                            </button>
+                        </div>
+
+                        <!-- Neurologist -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="text-center mb-4">
+                                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <span class="text-2xl">🧠</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-800">Dr. Priya Sharma</h4>
+                                <p class="text-sm text-gray-600">Neurologist</p>
+                                <p class="text-xs text-gray-500">12+ years experience</p>
+                                <div class="flex items-center justify-center mt-2">
+                                    <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                    <span class="text-xs text-gray-500 ml-1">(4.8)</span>
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-3">
+                                <p>• Brain & Nerve Disorders</p>
+                                <p>• Migraine Specialist</p>
+                                <p class="font-semibold text-purple-600 mt-2">₹900 consultation</p>
+                            </div>
+                            <button onclick="bookAppointment('Dr. Priya Sharma', 'Neurologist')" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded text-sm">
+                                Book Appointment
+                            </button>
+                        </div>
+
+                        <!-- Orthopedic -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="text-center mb-4">
+                                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <span class="text-2xl">🦴</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-800">Dr. Amit Patel</h4>
+                                <p class="text-sm text-gray-600">Orthopedic Surgeon</p>
+                                <p class="text-xs text-gray-500">18+ years experience</p>
+                                <div class="flex items-center justify-center mt-2">
+                                    <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                    <span class="text-xs text-gray-500 ml-1">(4.9)</span>
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-3">
+                                <p>• Bone & Joint Specialist</p>
+                                <p>• Sports Injury Expert</p>
+                                <p class="font-semibold text-purple-600 mt-2">₹750 consultation</p>
+                            </div>
+                            <button onclick="bookAppointment('Dr. Amit Patel', 'Orthopedic Surgeon')" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded text-sm">
+                                Book Appointment
+                            </button>
+                        </div>
+
+                        <!-- Dermatologist -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="text-center mb-4">
+                                <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <span class="text-2xl">🧴</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-800">Dr. Sneha Gupta</h4>
+                                <p class="text-sm text-gray-600">Dermatologist</p>
+                                <p class="text-xs text-gray-500">10+ years experience</p>
+                                <div class="flex items-center justify-center mt-2">
+                                    <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                    <span class="text-xs text-gray-500 ml-1">(4.7)</span>
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-3">
+                                <p>• Skin & Hair Specialist</p>
+                                <p>• Cosmetic Dermatology</p>
+                                <p class="font-semibold text-purple-600 mt-2">₹600 consultation</p>
+                            </div>
+                            <button onclick="bookAppointment('Dr. Sneha Gupta', 'Dermatologist')" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded text-sm">
+                                Book Appointment
+                            </button>
+                        </div>
+
+                        <!-- Pediatrician -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="text-center mb-4">
+                                <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <span class="text-2xl">👶</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-800">Dr. Ravi Mehta</h4>
+                                <p class="text-sm text-gray-600">Pediatrician</p>
+                                <p class="text-xs text-gray-500">14+ years experience</p>
+                                <div class="flex items-center justify-center mt-2">
+                                    <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                    <span class="text-xs text-gray-500 ml-1">(4.8)</span>
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-3">
+                                <p>• Child Health Specialist</p>
+                                <p>• Vaccination Expert</p>
+                                <p class="font-semibold text-purple-600 mt-2">₹500 consultation</p>
+                            </div>
+                            <button onclick="bookAppointment('Dr. Ravi Mehta', 'Pediatrician')" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded text-sm">
+                                Book Appointment
+                            </button>
+                        </div>
+
+                        <!-- Gynecologist -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="text-center mb-4">
+                                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <span class="text-2xl">👩‍⚕️</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-800">Dr. Kavita Singh</h4>
+                                <p class="text-sm text-gray-600">Gynecologist</p>
+                                <p class="text-xs text-gray-500">16+ years experience</p>
+                                <div class="flex items-center justify-center mt-2">
+                                    <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                    <span class="text-xs text-gray-500 ml-1">(4.9)</span>
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-3">
+                                <p>• Women's Health Expert</p>
+                                <p>• Pregnancy Care Specialist</p>
+                                <p class="font-semibold text-purple-600 mt-2">₹700 consultation</p>
+                            </div>
+                            <button onclick="bookAppointment('Dr. Kavita Singh', 'Gynecologist')" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded text-sm">
+                                Book Appointment
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="closeDoctorModal()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medical Tests Modal -->
+    <div id="testsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="bg-teal-600 text-white p-4 rounded-t-lg">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold">🧪 Available Medical Tests</h3>
+                        <button onclick="closeTestsModal()" class="text-white hover:text-gray-200">
+                            <span class="text-xl">×</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <!-- Blood Tests -->
+                        <div class="border rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                <span class="text-red-500 mr-2">🩸</span> Blood Tests
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Complete Blood Count (CBC)
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Blood Sugar (Fasting)
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> HbA1c (Diabetes)
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Lipid Profile
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Thyroid Function (TSH, T3, T4)
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Organ Function Tests -->
+                        <div class="border rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                <span class="text-blue-500 mr-2">🫀</span> Organ Function
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Liver Function Test (LFT)
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Kidney Function Test (KFT)
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Cardiac Enzymes
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Electrolytes Panel
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Imaging Tests -->
+                        <div class="border rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                <span class="text-purple-500 mr-2">📷</span> Imaging Tests
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> X-Ray (Chest/Bone)
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Ultrasound (Abdomen)
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> ECG (Heart)
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> CT Scan
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> MRI Scan
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Specialized Tests -->
+                        <div class="border rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                <span class="text-green-500 mr-2">🔬</span> Specialized Tests
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Vitamin D Test
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Vitamin B12 Test
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Cancer Markers
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> Allergy Panel
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-teal-600"> COVID-19 RT-PCR
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex space-x-4">
+                        <button onclick="bookSelectedTests()" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white py-3 px-6 rounded-lg transition-colors">
+                            Book Selected Tests
+                        </button>
+                        <button onclick="closeTestsModal()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medicine Order Modal -->
+    <div id="medicineModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="bg-orange-600 text-white p-4 rounded-t-lg">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold">💊 Order Medicines</h3>
+                        <button onclick="closeMedicineModal()" class="text-white hover:text-gray-200">
+                            <span class="text-xl">×</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <!-- Pain Relief -->
+                        <div class="border rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                <span class="text-red-500 mr-2">🩹</span> Pain Relief
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Paracetamol 500mg
+                                    </label>
+                                    <span class="text-gray-500">₹25</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Ibuprofen 400mg
+                                    </label>
+                                    <span class="text-gray-500">₹35</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Aspirin 75mg
+                                    </label>
+                                    <span class="text-gray-500">₹20</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Diclofenac Gel
+                                    </label>
+                                    <span class="text-gray-500">₹45</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cold & Flu -->
+                        <div class="border rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                <span class="text-blue-500 mr-2">🤧</span> Cold & Flu
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Cetirizine 10mg
+                                    </label>
+                                    <span class="text-gray-500">₹30</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Cough Syrup
+                                    </label>
+                                    <span class="text-gray-500">₹55</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Throat Lozenges
+                                    </label>
+                                    <span class="text-gray-500">₹25</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Nasal Decongestant
+                                    </label>
+                                    <span class="text-gray-500">₹40</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Digestive Health -->
+                        <div class="border rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                <span class="text-green-500 mr-2">🫄</span> Digestive Health
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Omeprazole 20mg
+                                    </label>
+                                    <span class="text-gray-500">₹65</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Antacid Tablets
+                                    </label>
+                                    <span class="text-gray-500">₹35</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Probiotics Capsules
+                                    </label>
+                                    <span class="text-gray-500">₹85</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> ORS Powder
+                                    </label>
+                                    <span class="text-gray-500">₹15</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vitamins & Supplements -->
+                        <div class="border rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                <span class="text-yellow-500 mr-2">💊</span> Vitamins & Supplements
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Vitamin D3 1000IU
+                                    </label>
+                                    <span class="text-gray-500">₹120</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Vitamin B12 Complex
+                                    </label>
+                                    <span class="text-gray-500">₹95</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Calcium + Magnesium
+                                    </label>
+                                    <span class="text-gray-500">₹110</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Iron Tablets
+                                    </label>
+                                    <span class="text-gray-500">₹75</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-orange-600"> Multivitamin
+                                    </label>
+                                    <span class="text-gray-500">₹150</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 bg-gray-50 p-4 rounded-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold">Total Amount:</span>
+                            <span id="totalAmount" class="font-bold text-orange-600">₹0</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Free delivery on orders above ₹500</p>
+                    </div>
+                    
+                    <div class="mt-6 flex space-x-4">
+                        <button onclick="orderSelectedMedicines()" class="flex-1 bg-orange-600 hover:bg-orange-700 text-white py-3 px-6 rounded-lg transition-colors">
+                            Add to Cart
+                        </button>
+                        <button onclick="closeMedicineModal()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Call Modal -->
+    <div id="videoCallModal" class="fixed inset-0 bg-black bg-opacity-90 hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-lg shadow-xl w-full max-w-6xl h-[80vh]">
+                <div class="bg-indigo-600 text-white p-4 rounded-t-lg">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold">📹 Video Consultation</h3>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-sm bg-green-500 px-2 py-1 rounded">Connected</span>
+                            <button onclick="endVideoCall()" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-sm">
+                                End Call
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 h-full">
+                    <div class="grid md:grid-cols-2 gap-4 h-full">
+                        <!-- Patient Video -->
+                        <div class="bg-gray-900 rounded-lg relative overflow-hidden">
+                            <div class="absolute top-4 left-4 bg-black bg-opacity-50 text-white px-3 py-1 rounded text-sm z-10">
+                                👤 Patient (You)
+                            </div>
+                            <video id="patientVideo" class="w-full h-full object-cover" autoplay muted></video>
+                            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                                <button id="toggleCamera" onclick="toggleCamera()" class="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full">
+                                    📹
+                                </button>
+                                <button id="toggleMic" onclick="toggleMic()" class="bg-green-600 hover:bg-green-700 text-white p-2 rounded-full">
+                                    🎤
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Doctor Video -->
+                        <div class="bg-gray-900 rounded-lg relative overflow-hidden">
+                            <div class="absolute top-4 left-4 bg-black bg-opacity-50 text-white px-3 py-1 rounded text-sm z-10">
+                                👨‍⚕️ Dr. Smith
+                            </div>
+                            <video id="doctorVideo" class="w-full h-full object-cover" autoplay></video>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center text-white">
+                                    <div class="w-24 h-24 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <span class="text-4xl">👨‍⚕️</span>
+                                    </div>
+                                    <p class="text-lg font-semibold">Dr. Smith</p>
+                                    <p class="text-sm text-gray-300">Cardiologist</p>
+                                    <p class="text-xs text-gray-400 mt-2">Camera connecting...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Section -->
+                    <div class="mt-4 bg-gray-50 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold text-gray-800">💬 Chat</h4>
+                            <button onclick="toggleChat()" class="text-sm text-indigo-600 hover:text-indigo-800">
+                                Toggle Chat
+                            </button>
+                        </div>
+                        <div id="videoChatMessages" class="h-20 overflow-y-auto border rounded p-2 mb-2 bg-white text-sm">
+                            <div class="text-gray-500 text-xs">Dr. Smith joined the call</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <input type="text" id="videoChatInput" placeholder="Type a message..." class="flex-1 border rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                            <button onclick="sendVideoMessage()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm">
+                                Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ambulance Booking Modal -->
+    <div id="ambulanceModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="bg-red-600 text-white p-4 rounded-t-lg">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold">🚑 Emergency Ambulance Booking</h3>
+                        <button onclick="closeAmbulanceModal()" class="text-white hover:text-gray-200">
+                            <span class="text-xl">×</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Booking Form -->
+                        <div class="space-y-4">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-4">Emergency Details</h4>
+                            
+                            <!-- Emergency Type -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Emergency Type</label>
+                                <select id="emergencyType" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                                    <option value="">Select emergency type</option>
+                                    <option value="cardiac">Cardiac Emergency</option>
+                                    <option value="accident">Road Accident</option>
+                                    <option value="breathing">Breathing Difficulty</option>
+                                    <option value="stroke">Stroke</option>
+                                    <option value="trauma">Trauma/Injury</option>
+                                    <option value="other">Other Emergency</option>
+                                </select>
+                            </div>
+
+                            <!-- Patient Details -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Patient Name</label>
+                                <input type="text" id="patientName" placeholder="Enter patient name" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Contact Number</label>
+                                <input type="tel" id="contactNumber" placeholder="Enter contact number" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                            </div>
+
+                            <!-- Location Details -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Pickup Location</label>
+                                <input type="text" id="pickupLocation" placeholder="Enter pickup address" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                                <button onclick="getCurrentLocation()" class="mt-2 text-sm text-red-600 hover:text-red-800">
+                                    📍 Use Current Location
+                                </button>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Destination Hospital</label>
+                                <select id="destinationHospital" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                                    <option value="">Select nearest hospital</option>
+                                    <option value="apollo">Apollo Hospital - 2.3 km</option>
+                                    <option value="fortis">Fortis Healthcare - 3.1 km</option>
+                                    <option value="max">Max Super Speciality - 4.2 km</option>
+                                    <option value="aiims">AIIMS Hospital - 5.8 km</option>
+                                    <option value="medanta">Medanta Hospital - 7.5 km</option>
+                                </select>
+                            </div>
+
+                            <!-- Ambulance Type -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Ambulance Type</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="ambulanceType" value="basic" class="mr-2 text-red-600">
+                                        <span class="text-sm">Basic Life Support (BLS) - ₹1,500</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="ambulanceType" value="advanced" class="mr-2 text-red-600">
+                                        <span class="text-sm">Advanced Life Support (ALS) - ₹2,500</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="ambulanceType" value="icu" class="mr-2 text-red-600">
+                                        <span class="text-sm">ICU Ambulance - ₹3,500</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Additional Notes -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Additional Notes</label>
+                                <textarea id="additionalNotes" placeholder="Describe the emergency situation..." rows="3" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"></textarea>
+                            </div>
+
+                            <!-- Booking Button -->
+                            <button onclick="bookAmbulance()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                                🚑 Book Emergency Ambulance
+                            </button>
+                        </div>
+
+                        <!-- Map and Tracking -->
+                        <div class="space-y-4">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-4">Live Location & Tracking</h4>
+                            
+                            <!-- Map Container -->
+                            <div id="ambulanceMap" class="w-full h-64 bg-gray-200 rounded-lg border relative overflow-hidden">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="text-center">
+                                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                            <span class="text-2xl">🗺️</span>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">Interactive Map</p>
+                                        <p class="text-gray-500 text-xs">Your location and nearby hospitals</p>
+                                    </div>
+                                </div>
+                                <!-- Simulated map markers -->
+                                <div class="absolute top-4 left-4 bg-blue-600 text-white px-2 py-1 rounded text-xs">📍 You</div>
+                                <div class="absolute top-12 right-8 bg-green-600 text-white px-2 py-1 rounded text-xs">🏥 Apollo</div>
+                                <div class="absolute bottom-8 left-8 bg-green-600 text-white px-2 py-1 rounded text-xs">🏥 Fortis</div>
+                                <div class="absolute bottom-4 right-4 bg-red-600 text-white px-2 py-1 rounded text-xs">🚑 Ambulance</div>
+                            </div>
+
+                            <!-- Nearby Hospitals -->
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <h5 class="font-semibold text-gray-800 mb-3">🏥 Nearby Hospitals</h5>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center justify-between p-2 bg-white rounded border">
+                                        <div>
+                                            <p class="font-medium">Apollo Hospital</p>
+                                            <p class="text-gray-500 text-xs">Emergency: 24/7 • Distance: 2.3 km</p>
+                                        </div>
+                                        <span class="text-green-600 text-xs">5 min</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 bg-white rounded border">
+                                        <div>
+                                            <p class="font-medium">Fortis Healthcare</p>
+                                            <p class="text-gray-500 text-xs">Emergency: 24/7 • Distance: 3.1 km</p>
+                                        </div>
+                                        <span class="text-green-600 text-xs">7 min</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 bg-white rounded border">
+                                        <div>
+                                            <p class="font-medium">Max Super Speciality</p>
+                                            <p class="text-gray-500 text-xs">Emergency: 24/7 • Distance: 4.2 km</p>
+                                        </div>
+                                        <span class="text-yellow-600 text-xs">10 min</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Available Ambulances -->
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <h5 class="font-semibold text-gray-800 mb-3">🚑 Available Ambulances</h5>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center justify-between p-2 bg-white rounded border">
+                                        <div>
+                                            <p class="font-medium">AMB-001 (BLS)</p>
+                                            <p class="text-gray-500 text-xs">Driver: Raj Kumar • Rating: ⭐4.9</p>
+                                        </div>
+                                        <span class="text-green-600 text-xs">3 min away</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 bg-white rounded border">
+                                        <div>
+                                            <p class="font-medium">AMB-002 (ALS)</p>
+                                            <p class="text-gray-500 text-xs">Driver: Suresh Singh • Rating: ⭐4.8</p>
+                                        </div>
+                                        <span class="text-green-600 text-xs">5 min away</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 bg-white rounded border">
+                                        <div>
+                                            <p class="font-medium">AMB-003 (ICU)</p>
+                                            <p class="text-gray-500 text-xs">Driver: Amit Sharma • Rating: ⭐4.9</p>
+                                        </div>
+                                        <span class="text-yellow-600 text-xs">8 min away</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Emergency Contacts -->
+                            <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                                <h5 class="font-semibold text-red-800 mb-3">📞 Emergency Contacts</h5>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center justify-between">
+                                        <span>Police Emergency</span>
+                                        <a href="tel:100" class="text-red-600 font-medium">100</a>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span>Fire Emergency</span>
+                                        <a href="tel:101" class="text-red-600 font-medium">101</a>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span>Medical Emergency</span>
+                                        <a href="tel:102" class="text-red-600 font-medium">102</a>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span>Disaster Management</span>
+                                        <a href="tel:108" class="text-red-600 font-medium">108</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medical Reports Modal -->
+    <div id="reportsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="bg-blue-600 text-white p-4 rounded-t-lg">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold">📋 Your Medical Reports</h3>
+                        <button onclick="closeReportsModal()" class="text-white hover:text-gray-200">
+                            <span class="text-xl">×</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="grid gap-4">
+                        <!-- Blood Test Report -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">🩸</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Complete Blood Count (CBC)</h4>
+                                        <p class="text-sm text-gray-600">Date: March 15, 2024 | Dr. Rajesh Kumar</p>
+                                        <p class="text-xs text-green-600 font-medium">✓ Normal Range</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewReport('CBC')" class="bg-blue-100 text-blue-600 px-3 py-1 rounded text-sm hover:bg-blue-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadReport('CBC_Report_March2024.pdf')" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lipid Profile Report -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">💛</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Lipid Profile</h4>
+                                        <p class="text-sm text-gray-600">Date: March 10, 2024 | Dr. Priya Sharma</p>
+                                        <p class="text-xs text-yellow-600 font-medium">⚠️ Borderline High Cholesterol</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewReport('Lipid')" class="bg-blue-100 text-blue-600 px-3 py-1 rounded text-sm hover:bg-blue-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadReport('Lipid_Profile_March2024.pdf')" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thyroid Function Test -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">🦋</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Thyroid Function Test (TSH, T3, T4)</h4>
+                                        <p class="text-sm text-gray-600">Date: February 28, 2024 | Dr. Amit Patel</p>
+                                        <p class="text-xs text-green-600 font-medium">✓ Normal Range</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewReport('Thyroid')" class="bg-blue-100 text-blue-600 px-3 py-1 rounded text-sm hover:bg-blue-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadReport('Thyroid_Test_Feb2024.pdf')" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- X-Ray Report -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">📷</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Chest X-Ray</h4>
+                                        <p class="text-sm text-gray-600">Date: February 20, 2024 | Dr. Sneha Gupta</p>
+                                        <p class="text-xs text-green-600 font-medium">✓ No Abnormalities Detected</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewReport('XRay')" class="bg-blue-100 text-blue-600 px-3 py-1 rounded text-sm hover:bg-blue-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadReport('Chest_XRay_Feb2024.pdf')" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Diabetes Test -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">🍯</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">HbA1c & Blood Sugar Test</h4>
+                                        <p class="text-sm text-gray-600">Date: February 15, 2024 | Dr. Ravi Mehta</p>
+                                        <p class="text-xs text-green-600 font-medium">✓ Normal Glucose Levels</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewReport('Diabetes')" class="bg-blue-100 text-blue-600 px-3 py-1 rounded text-sm hover:bg-blue-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadReport('Diabetes_Test_Feb2024.pdf')" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kidney Function Test -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">🫘</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Kidney Function Test (KFT)</h4>
+                                        <p class="text-sm text-gray-600">Date: January 30, 2024 | Dr. Kavita Singh</p>
+                                        <p class="text-xs text-green-600 font-medium">✓ Normal Kidney Function</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewReport('Kidney')" class="bg-blue-100 text-blue-600 px-3 py-1 rounded text-sm hover:bg-blue-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadReport('Kidney_Function_Jan2024.pdf')" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ECG Report -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">💓</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Electrocardiogram (ECG)</h4>
+                                        <p class="text-sm text-gray-600">Date: January 25, 2024 | Dr. Rajesh Kumar</p>
+                                        <p class="text-xs text-green-600 font-medium">✓ Normal Heart Rhythm</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewReport('ECG')" class="bg-blue-100 text-blue-600 px-3 py-1 rounded text-sm hover:bg-blue-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadReport('ECG_Report_Jan2024.pdf')" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vitamin D Test -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">☀️</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Vitamin D Test</h4>
+                                        <p class="text-sm text-gray-600">Date: January 20, 2024 | Dr. Priya Sharma</p>
+                                        <p class="text-xs text-red-600 font-medium">⚠️ Deficient - Supplement Recommended</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewReport('VitaminD')" class="bg-blue-100 text-blue-600 px-3 py-1 rounded text-sm hover:bg-blue-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadReport('VitaminD_Test_Jan2024.pdf')" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-between items-center">
+                        <button onclick="downloadAllReports()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition-colors">
+                            📥 Download All Reports
+                        </button>
+                        <button onclick="closeReportsModal()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Viewer Modal -->
+    <div id="reportViewerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="bg-gray-800 text-white p-4 rounded-t-lg">
+                    <div class="flex justify-between items-center">
+                        <h3 id="reportViewerTitle" class="text-lg font-semibold">📋 Medical Report</h3>
+                        <button onclick="closeReportViewer()" class="text-white hover:text-gray-200">
+                            <span class="text-xl">×</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="reportViewerContent" class="p-6">
+                    <!-- Report content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prescriptions Modal -->
+    <div id="prescriptionsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="bg-green-600 text-white p-4 rounded-t-lg">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold">📝 Your Doctor Prescriptions</h3>
+                        <button onclick="closePrescriptionsModal()" class="text-white hover:text-gray-200">
+                            <span class="text-xl">×</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="grid gap-4">
+                        <!-- Hypertension Prescription -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">💊</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Hypertension Management</h4>
+                                        <p class="text-sm text-gray-600">Date: March 18, 2024 | Dr. Rajesh Kumar (Cardiologist)</p>
+                                        <p class="text-xs text-blue-600 font-medium">📋 3 Medications Prescribed</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewPrescription('Hypertension')" class="bg-green-100 text-green-600 px-3 py-1 rounded text-sm hover:bg-green-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadPrescription('Hypertension_Prescription_March2024.pdf')" class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Diabetes Prescription -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">🍯</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Diabetes Type 2 Treatment</h4>
+                                        <p class="text-sm text-gray-600">Date: March 12, 2024 | Dr. Priya Sharma (Endocrinologist)</p>
+                                        <p class="text-xs text-blue-600 font-medium">📋 4 Medications + Diet Plan</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewPrescription('Diabetes')" class="bg-green-100 text-green-600 px-3 py-1 rounded text-sm hover:bg-green-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadPrescription('Diabetes_Prescription_March2024.pdf')" class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Respiratory Infection Prescription -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">🫁</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Upper Respiratory Infection</h4>
+                                        <p class="text-sm text-gray-600">Date: March 8, 2024 | Dr. Amit Patel (General Medicine)</p>
+                                        <p class="text-xs text-blue-600 font-medium">📋 5 Medications + Instructions</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewPrescription('Respiratory')" class="bg-green-100 text-green-600 px-3 py-1 rounded text-sm hover:bg-green-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadPrescription('Respiratory_Prescription_March2024.pdf')" class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Arthritis Prescription -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">🦴</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Rheumatoid Arthritis Management</h4>
+                                        <p class="text-sm text-gray-600">Date: February 28, 2024 | Dr. Sneha Gupta (Rheumatologist)</p>
+                                        <p class="text-xs text-blue-600 font-medium">📋 3 Medications + Physiotherapy</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewPrescription('Arthritis')" class="bg-green-100 text-green-600 px-3 py-1 rounded text-sm hover:bg-green-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadPrescription('Arthritis_Prescription_Feb2024.pdf')" class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Anxiety Prescription -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">🧠</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Anxiety Disorder Treatment</h4>
+                                        <p class="text-sm text-gray-600">Date: February 20, 2024 | Dr. Ravi Mehta (Psychiatrist)</p>
+                                        <p class="text-xs text-blue-600 font-medium">📋 2 Medications + Therapy Plan</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewPrescription('Anxiety')" class="bg-green-100 text-green-600 px-3 py-1 rounded text-sm hover:bg-green-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadPrescription('Anxiety_Prescription_Feb2024.pdf')" class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skin Condition Prescription -->
+                        <div class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">🧴</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Eczema Treatment</h4>
+                                        <p class="text-sm text-gray-600">Date: February 15, 2024 | Dr. Kavita Singh (Dermatologist)</p>
+                                        <p class="text-xs text-blue-600 font-medium">📋 4 Topical Medications + Care Instructions</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewPrescription('Eczema')" class="bg-green-100 text-green-600 px-3 py-1 rounded text-sm hover:bg-green-200">
+                                        👁️ View
+                                    </button>
+                                    <button onclick="downloadPrescription('Eczema_Prescription_Feb2024.pdf')" class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700">
+                                        📥 Download
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-between items-center">
+                        <button onclick="downloadAllPrescriptions()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors">
+                            📥 Download All Prescriptions
+                        </button>
+                        <button onclick="closePrescriptionsModal()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prescription Viewer Modal -->
+    <div id="prescriptionViewerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="bg-green-600 text-white p-4 rounded-t-lg">
+                    <div class="flex justify-between items-center">
+                        <h3 id="prescriptionViewerTitle" class="text-lg font-semibold">📝 Prescription</h3>
+                        <button onclick="closePrescriptionViewer()" class="text-white hover:text-gray-200">
+                            <span class="text-xl">×</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="prescriptionViewerContent" class="p-6">
+                    <!-- Prescription content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Chat Modal -->
+    <div id="emergencyModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-md w-full">
+                <div class="bg-red-600 text-white p-4 rounded-t-lg">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold">🤖 AI Emergency Assistant</h3>
+                        <button onclick="closeEmergencyChat()" class="text-white hover:text-gray-200">
+                            <span class="text-xl">×</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div id="chatMessages" class="h-64 overflow-y-auto border rounded-lg p-4 mb-4 bg-gray-50">
+                        <div class="mb-2">
+                            <div class="bg-red-100 text-red-800 p-2 rounded-lg text-sm">
+                                <strong>AI Assistant:</strong> Hello! I'm here to help with your emergency. Please describe your situation and I'll provide immediate guidance.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <input type="text" id="chatInput" placeholder="Describe your emergency..." class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                        <button onclick="sendMessage()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors">
+                            Send
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-8 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                    <span class="text-xl">🏥</span>
+                </div>
+                <h3 class="text-xl font-bold">Healthyatra</h3>
+            </div>
+            <p class="text-blue-100 mb-4">Your trusted healthcare companion</p>
+            <div class="flex justify-center space-x-6 text-sm">
+                <a href="#" class="hover:text-blue-200 transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-blue-200 transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-blue-200 transition-colors">Support</a>
+            </div>
+            <p class="text-blue-200 text-sm mt-4">© 2024 Healthyatra. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function openEmergencyChat() {
+            document.getElementById('emergencyModal').classList.remove('hidden');
+            document.getElementById('chatInput').focus();
+        }
+
+        function closeEmergencyChat() {
+            document.getElementById('emergencyModal').classList.add('hidden');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messages = document.getElementById('chatMessages');
+            const message = input.value.trim();
+            
+            if (message) {
+                // Add user message
+                const userDiv = document.createElement('div');
+                userDiv.className = 'mb-2 text-right';
+                userDiv.innerHTML = `<div class="bg-blue-100 text-blue-800 p-2 rounded-lg text-sm inline-block"><strong>You:</strong> ${message}</div>`;
+                messages.appendChild(userDiv);
+                
+                // Add AI response
+                setTimeout(() => {
+                    const aiDiv = document.createElement('div');
+                    aiDiv.className = 'mb-2';
+                    const response = getEmergencyResponse(message);
+                    aiDiv.innerHTML = `<div class="bg-red-100 text-red-800 p-2 rounded-lg text-sm"><strong>AI Assistant:</strong> ${response}</div>`;
+                    messages.appendChild(aiDiv);
+                    messages.scrollTop = messages.scrollHeight;
+                }, 1000);
+                
+                input.value = '';
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+
+        function getEmergencyResponse(message) {
+            const responses = {
+                'chest pain': 'If you\'re experiencing chest pain, call emergency services immediately (911). Sit down, stay calm, and chew an aspirin if you\'re not allergic. Do not drive yourself to the hospital.',
+                'breathing': 'For breathing difficulties, sit upright, loosen tight clothing, and try to stay calm. If severe, call 911 immediately. Use your inhaler if you have one.',
+                'bleeding': 'For severe bleeding, apply direct pressure with a clean cloth. Elevate the wound above heart level if possible. Call 911 if bleeding doesn\'t stop.',
+                'unconscious': 'If someone is unconscious, check for breathing and pulse. Call 911 immediately. Do not move them unless they\'re in immediate danger.',
+                'default': 'I understand this is an emergency. Please call 911 for immediate medical assistance. Stay calm and follow their instructions. If it\'s not life-threatening, consider visiting the nearest emergency room.'
+            };
+            
+            const lowerMessage = message.toLowerCase();
+            for (const [key, response] of Object.entries(responses)) {
+                if (lowerMessage.includes(key)) {
+                    return response;
+                }
+            }
+            return responses.default;
+        }
+
+        // Handle Enter key in chat input
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('emergencyModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEmergencyChat();
+            }
+        });
+
+        // Add click handlers for all buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login/Signup buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                if (!button.onclick && button.textContent !== 'Send') {
+                    button.addEventListener('click', function() {
+                        const action = this.textContent.trim();
+                        if (action.includes('Login') || action.includes('Signup')) {
+                            showMessage(`${action} functionality would redirect to authentication page.`, 'info');
+                        } else if (action.includes('Book') || action.includes('Order') || action.includes('Start') || action.includes('Download')) {
+                            showMessage(`${action} feature would open the respective booking/ordering interface.`, 'success');
+                        }
+                    });
+                }
+            });
+        });
+
+        function showTestOptions() {
+            document.getElementById('testsModal').classList.remove('hidden');
+        }
+
+        function closeTestsModal() {
+            document.getElementById('testsModal').classList.add('hidden');
+        }
+
+        function bookSelectedTests() {
+            const checkboxes = document.querySelectorAll('#testsModal input[type="checkbox"]:checked');
+            if (checkboxes.length === 0) {
+                showMessage('Please select at least one test to book.', 'info');
+                return;
+            }
+            
+            const selectedTests = Array.from(checkboxes).map(cb => cb.nextSibling.textContent.trim());
+            showMessage(`Successfully booked ${selectedTests.length} test(s): ${selectedTests.slice(0, 2).join(', ')}${selectedTests.length > 2 ? '...' : ''}`, 'success');
+            closeTestsModal();
+            
+            // Reset checkboxes
+            checkboxes.forEach(cb => cb.checked = false);
+        }
+
+        function showMedicineOptions() {
+            document.getElementById('medicineModal').classList.remove('hidden');
+            updateTotal();
+        }
+
+        function closeMedicineModal() {
+            document.getElementById('medicineModal').classList.add('hidden');
+        }
+
+        function updateTotal() {
+            const checkboxes = document.querySelectorAll('#medicineModal input[type="checkbox"]');
+            let total = 0;
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', calculateTotal);
+            });
+            
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const checkboxes = document.querySelectorAll('#medicineModal input[type="checkbox"]:checked');
+            let total = 0;
+            
+            checkboxes.forEach(checkbox => {
+                const priceText = checkbox.closest('.flex').querySelector('.text-gray-500').textContent;
+                const price = parseInt(priceText.replace('₹', ''));
+                total += price;
+            });
+            
+            document.getElementById('totalAmount').textContent = `₹${total}`;
+        }
+
+        function orderSelectedMedicines() {
+            const checkboxes = document.querySelectorAll('#medicineModal input[type="checkbox"]:checked');
+            if (checkboxes.length === 0) {
+                showMessage('Please select at least one medicine to order.', 'info');
+                return;
+            }
+            
+            const selectedMedicines = Array.from(checkboxes).map(cb => {
+                const medicineName = cb.nextSibling.textContent.trim();
+                return medicineName;
+            });
+            
+            const total = document.getElementById('totalAmount').textContent;
+            showMessage(`Successfully added ${selectedMedicines.length} medicine(s) to cart. Total: ${total}`, 'success');
+            closeMedicineModal();
+            
+            // Reset checkboxes
+            checkboxes.forEach(cb => cb.checked = false);
+            document.getElementById('totalAmount').textContent = '₹0';
+        }
+
+        // Video Call Functions
+        let currentStream = null;
+        let cameraEnabled = true;
+        let micEnabled = true;
+
+        async function startVideoCall() {
+            try {
+                // Request camera and microphone access
+                currentStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: true, 
+                    audio: true 
+                });
+                
+                // Show the video call modal
+                document.getElementById('videoCallModal').classList.remove('hidden');
+                
+                // Set the patient video stream
+                const patientVideo = document.getElementById('patientVideo');
+                patientVideo.srcObject = currentStream;
+                
+                showMessage('Video call started successfully!', 'success');
+                
+            } catch (error) {
+                console.error('Error accessing camera/microphone:', error);
+                showMessage('Unable to access camera/microphone. Please check permissions.', 'info');
+            }
+        }
+
+        function endVideoCall() {
+            // Stop all tracks in the stream
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+                currentStream = null;
+            }
+            
+            // Hide the video call modal
+            document.getElementById('videoCallModal').classList.add('hidden');
+            
+            // Reset button states
+            cameraEnabled = true;
+            micEnabled = true;
+            document.getElementById('toggleCamera').textContent = '📹';
+            document.getElementById('toggleMic').textContent = '🎤';
+            
+            showMessage('Video call ended', 'info');
+        }
+
+        function toggleCamera() {
+            if (currentStream) {
+                const videoTrack = currentStream.getVideoTracks()[0];
+                if (videoTrack) {
+                    cameraEnabled = !cameraEnabled;
+                    videoTrack.enabled = cameraEnabled;
+                    document.getElementById('toggleCamera').textContent = cameraEnabled ? '📹' : '📹❌';
+                    document.getElementById('toggleCamera').className = cameraEnabled ? 
+                        'bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full' : 
+                        'bg-red-600 hover:bg-red-700 text-white p-2 rounded-full';
+                }
+            }
+        }
+
+        function toggleMic() {
+            if (currentStream) {
+                const audioTrack = currentStream.getAudioTracks()[0];
+                if (audioTrack) {
+                    micEnabled = !micEnabled;
+                    audioTrack.enabled = micEnabled;
+                    document.getElementById('toggleMic').textContent = micEnabled ? '🎤' : '🎤❌';
+                    document.getElementById('toggleMic').className = micEnabled ? 
+                        'bg-green-600 hover:bg-green-700 text-white p-2 rounded-full' : 
+                        'bg-red-600 hover:bg-red-700 text-white p-2 rounded-full';
+                }
+            }
+        }
+
+        function toggleChat() {
+            const chatSection = document.querySelector('#videoCallModal .bg-gray-50');
+            chatSection.style.display = chatSection.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function sendVideoMessage() {
+            const input = document.getElementById('videoChatInput');
+            const messages = document.getElementById('videoChatMessages');
+            const message = input.value.trim();
+            
+            if (message) {
+                // Add patient message
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'text-xs mb-1';
+                messageDiv.innerHTML = `<span class="font-semibold text-blue-600">You:</span> ${message}`;
+                messages.appendChild(messageDiv);
+                
+                // Simulate doctor response
+                setTimeout(() => {
+                    const doctorDiv = document.createElement('div');
+                    doctorDiv.className = 'text-xs mb-1';
+                    const responses = [
+                        'Thank you for sharing that information.',
+                        'I understand your concern. Let me examine this further.',
+                        'Based on what you\'ve told me, I recommend...',
+                        'That\'s a good question. Let me explain...',
+                        'I can see the symptoms you\'re describing.'
+                    ];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    doctorDiv.innerHTML = `<span class="font-semibold text-green-600">Dr. Smith:</span> ${randomResponse}`;
+                    messages.appendChild(doctorDiv);
+                    messages.scrollTop = messages.scrollHeight;
+                }, 1500);
+                
+                input.value = '';
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+
+        // Handle Enter key in video chat input
+        document.addEventListener('DOMContentLoaded', function() {
+            const videoChatInput = document.getElementById('videoChatInput');
+            if (videoChatInput) {
+                videoChatInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        sendVideoMessage();
+                    }
+                });
+            }
+        });
+
+        // Doctor Appointment Functions
+        function showDoctorSelection() {
+            document.getElementById('doctorModal').classList.remove('hidden');
+        }
+
+        function closeDoctorModal() {
+            document.getElementById('doctorModal').classList.add('hidden');
+        }
+
+        function bookAppointment(doctorName, specialty) {
+            showMessage(`Appointment booked successfully with ${doctorName} (${specialty})! You will receive a confirmation shortly.`, 'success');
+            closeDoctorModal();
+        }
+
+        // Ambulance Booking Functions
+        function showAmbulanceBooking() {
+            document.getElementById('ambulanceModal').classList.remove('hidden');
+        }
+
+        function closeAmbulanceModal() {
+            document.getElementById('ambulanceModal').classList.add('hidden');
+        }
+
+        function getCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    
+                    // Simulate reverse geocoding
+                    const mockAddress = "123 Main Street, City Center, New Delhi - 110001";
+                    document.getElementById('pickupLocation').value = mockAddress;
+                    
+                    showMessage('Current location detected and filled automatically!', 'success');
+                    
+                    // Update map markers (simulated)
+                    updateMapLocation(lat, lng);
+                }, function(error) {
+                    showMessage('Unable to get your location. Please enter manually.', 'info');
+                });
+            } else {
+                showMessage('Geolocation is not supported by this browser.', 'info');
+            }
+        }
+
+        function updateMapLocation(lat, lng) {
+            // Simulate updating map with new location
+            const mapContainer = document.getElementById('ambulanceMap');
+            const userMarker = mapContainer.querySelector('.bg-blue-600');
+            if (userMarker) {
+                userMarker.style.left = Math.random() * 70 + 10 + '%';
+                userMarker.style.top = Math.random() * 70 + 10 + '%';
+            }
+        }
+
+        function bookAmbulance() {
+            // Get form values
+            const emergencyType = document.getElementById('emergencyType').value;
+            const patientName = document.getElementById('patientName').value;
+            const contactNumber = document.getElementById('contactNumber').value;
+            const pickupLocation = document.getElementById('pickupLocation').value;
+            const destinationHospital = document.getElementById('destinationHospital').value;
+            const ambulanceType = document.querySelector('input[name="ambulanceType"]:checked');
+            
+            // Validate required fields
+            if (!emergencyType || !patientName || !contactNumber || !pickupLocation || !destinationHospital || !ambulanceType) {
+                showMessage('Please fill in all required fields to book the ambulance.', 'info');
+                return;
+            }
+            
+            // Simulate booking process
+            showMessage('Booking ambulance... Please wait.', 'info');
+            
+            setTimeout(() => {
+                const bookingId = 'AMB' + Math.floor(Math.random() * 10000);
+                const estimatedTime = Math.floor(Math.random() * 8) + 3; // 3-10 minutes
+                
+                showMessage(`Ambulance booked successfully! Booking ID: ${bookingId}. Estimated arrival: ${estimatedTime} minutes.`, 'success');
+                
+                // Show tracking information
+                showAmbulanceTracking(bookingId, estimatedTime);
+                
+                closeAmbulanceModal();
+            }, 2000);
+        }
+
+        function showAmbulanceTracking(bookingId, estimatedTime) {
+            // Create tracking notification
+            const trackingDiv = document.createElement('div');
+            trackingDiv.className = 'fixed bottom-4 right-4 bg-red-600 text-white p-4 rounded-lg shadow-lg z-50 max-w-sm';
+            trackingDiv.innerHTML = `
+                <div class="flex items-center justify-between mb-2">
+                    <h4 class="font-semibold">🚑 Ambulance Tracking</h4>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-white hover:text-gray-200">×</button>
+                </div>
+                <p class="text-sm mb-2">Booking ID: ${bookingId}</p>
+                <p class="text-sm mb-2">Status: <span class="font-semibold">On the way</span></p>
+                <p class="text-sm mb-3">ETA: <span id="countdown">${estimatedTime}</span> minutes</p>
+                <div class="flex space-x-2">
+                    <button onclick="callAmbulanceDriver()" class="bg-white text-red-600 px-3 py-1 rounded text-sm font-medium">
+                        📞 Call Driver
+                    </button>
+                    <button onclick="trackAmbulance()" class="bg-red-700 text-white px-3 py-1 rounded text-sm font-medium">
+                        📍 Track Live
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(trackingDiv);
+            
+            // Start countdown
+            let timeLeft = estimatedTime * 60; // Convert to seconds
+            const countdownElement = trackingDiv.querySelector('#countdown');
+            
+            const countdownInterval = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                countdownElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownElement.textContent = 'Arrived!';
+                    trackingDiv.querySelector('.font-semibold').textContent = 'Arrived at location';
+                }
+                timeLeft--;
+            }, 1000);
+        }
+
+        function callAmbulanceDriver() {
+            showMessage('Connecting you to the ambulance driver...', 'info');
+            // In a real app, this would initiate a phone call
+        }
+
+        function trackAmbulance() {
+            showMessage('Opening live tracking map...', 'info');
+            // In a real app, this would open a detailed tracking interface
+        }
+
+        // Medical Reports Functions
+        function showMedicalReports() {
+            document.getElementById('reportsModal').classList.remove('hidden');
+        }
+
+        function closeReportsModal() {
+            document.getElementById('reportsModal').classList.add('hidden');
+        }
+
+        function viewReport(reportType) {
+            const reportData = {
+                'CBC': {
+                    title: 'Complete Blood Count (CBC) Report',
+                    content: `
+                        <div class="bg-white border rounded-lg p-6">
+                            <div class="text-center mb-6">
+                                <h2 class="text-2xl font-bold text-gray-800">Complete Blood Count (CBC)</h2>
+                                <p class="text-gray-600">Patient: John Doe | Date: March 15, 2024</p>
+                                <p class="text-gray-600">Doctor: Dr. Rajesh Kumar | Lab: Apollo Diagnostics</p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Test Results</h3>
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">Hemoglobin</span>
+                                            <span class="text-green-600 font-semibold">14.2 g/dL ✓</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">RBC Count</span>
+                                            <span class="text-green-600 font-semibold">4.8 million/μL ✓</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">WBC Count</span>
+                                            <span class="text-green-600 font-semibold">7,200/μL ✓</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">Platelet Count</span>
+                                            <span class="text-green-600 font-semibold">285,000/μL ✓</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">Hematocrit</span>
+                                            <span class="text-green-600 font-semibold">42.5% ✓</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Reference Ranges</h3>
+                                    <div class="space-y-3 text-sm text-gray-600">
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>Hemoglobin:</strong> 12.0-15.5 g/dL
+                                        </div>
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>RBC Count:</strong> 4.2-5.4 million/μL
+                                        </div>
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>WBC Count:</strong> 4,500-11,000/μL
+                                        </div>
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>Platelet Count:</strong> 150,000-450,000/μL
+                                        </div>
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>Hematocrit:</strong> 36-46%
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2">Doctor's Comments</h4>
+                                <p class="text-green-700">All blood parameters are within normal limits. No signs of anemia, infection, or bleeding disorders. Continue with regular health maintenance.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                'Lipid': {
+                    title: 'Lipid Profile Report',
+                    content: `
+                        <div class="bg-white border rounded-lg p-6">
+                            <div class="text-center mb-6">
+                                <h2 class="text-2xl font-bold text-gray-800">Lipid Profile</h2>
+                                <p class="text-gray-600">Patient: John Doe | Date: March 10, 2024</p>
+                                <p class="text-gray-600">Doctor: Dr. Priya Sharma | Lab: Fortis Diagnostics</p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Test Results</h3>
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">Total Cholesterol</span>
+                                            <span class="text-yellow-600 font-semibold">210 mg/dL ⚠️</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">LDL Cholesterol</span>
+                                            <span class="text-yellow-600 font-semibold">135 mg/dL ⚠️</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">HDL Cholesterol</span>
+                                            <span class="text-green-600 font-semibold">45 mg/dL ✓</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">Triglycerides</span>
+                                            <span class="text-green-600 font-semibold">150 mg/dL ✓</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">VLDL Cholesterol</span>
+                                            <span class="text-green-600 font-semibold">30 mg/dL ✓</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Reference Ranges</h3>
+                                    <div class="space-y-3 text-sm text-gray-600">
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>Total Cholesterol:</strong> < 200 mg/dL
+                                        </div>
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>LDL Cholesterol:</strong> < 130 mg/dL
+                                        </div>
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>HDL Cholesterol:</strong> > 40 mg/dL
+                                        </div>
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>Triglycerides:</strong> < 150 mg/dL
+                                        </div>
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>VLDL Cholesterol:</strong> < 40 mg/dL
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800 mb-2">Doctor's Recommendations</h4>
+                                <p class="text-yellow-700">Borderline high cholesterol levels detected. Recommend dietary modifications, regular exercise, and follow-up in 3 months. Consider statin therapy if levels don't improve.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                'Thyroid': {
+                    title: 'Thyroid Function Test Report',
+                    content: `
+                        <div class="bg-white border rounded-lg p-6">
+                            <div class="text-center mb-6">
+                                <h2 class="text-2xl font-bold text-gray-800">Thyroid Function Test</h2>
+                                <p class="text-gray-600">Patient: John Doe | Date: February 28, 2024</p>
+                                <p class="text-gray-600">Doctor: Dr. Amit Patel | Lab: Max Diagnostics</p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Test Results</h3>
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">TSH</span>
+                                            <span class="text-green-600 font-semibold">2.1 mIU/L ✓</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">Free T4</span>
+                                            <span class="text-green-600 font-semibold">1.2 ng/dL ✓</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">Free T3</span>
+                                            <span class="text-green-600 font-semibold">3.1 pg/mL ✓</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="font-medium">Anti-TPO</span>
+                                            <span class="text-green-600 font-semibold">15 IU/mL ✓</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Reference Ranges</h3>
+                                    <div class="space-y-3 text-sm text-gray-600">
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>TSH:</strong> 0.4-4.0 mIU/L
+                                        </div>
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>Free T4:</strong> 0.8-1.8 ng/dL
+                                        </div>
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>Free T3:</strong> 2.3-4.2 pg/mL
+                                        </div>
+                                        <div class="p-2 bg-blue-50 rounded">
+                                            <strong>Anti-TPO:</strong> < 35 IU/mL
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2">Doctor's Comments</h4>
+                                <p class="text-green-700">Thyroid function is normal. No evidence of hyperthyroidism or hypothyroidism. Continue regular monitoring annually.</p>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+
+            const defaultContent = `
+                <div class="bg-white border rounded-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📋</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800 mb-2">${reportType} Report</h2>
+                    <p class="text-gray-600 mb-4">Detailed report content would be displayed here.</p>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <p class="text-blue-800 text-sm">This is a sample report viewer. In a real application, this would display the complete medical report with all test results, charts, and doctor's analysis.</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('reportViewerTitle').textContent = reportData[reportType]?.title || `${reportType} Report`;
+            document.getElementById('reportViewerContent').innerHTML = reportData[reportType]?.content || defaultContent;
+            document.getElementById('reportViewerModal').classList.remove('hidden');
+        }
+
+        function closeReportViewer() {
+            document.getElementById('reportViewerModal').classList.add('hidden');
+        }
+
+        function downloadReport(filename) {
+            // Simulate file download
+            showMessage(`Downloading ${filename}...`, 'info');
+            
+            // In a real application, this would trigger an actual file download
+            setTimeout(() => {
+                showMessage(`${filename} downloaded successfully!`, 'success');
+            }, 1500);
+        }
+
+        function downloadAllReports() {
+            showMessage('Preparing all reports for download...', 'info');
+            
+            setTimeout(() => {
+                showMessage('All medical reports downloaded as Medical_Reports_2024.zip', 'success');
+                closeReportsModal();
+            }, 2000);
+        }
+
+        // Prescription Functions
+        function showPrescriptions() {
+            document.getElementById('prescriptionsModal').classList.remove('hidden');
+        }
+
+        function closePrescriptionsModal() {
+            document.getElementById('prescriptionsModal').classList.add('hidden');
+        }
+
+        function viewPrescription(prescriptionType) {
+            const prescriptionData = {
+                'Hypertension': {
+                    title: 'Hypertension Management Prescription',
+                    content: `
+                        <div class="bg-white border rounded-lg p-6">
+                            <div class="text-center mb-6 border-b pb-4">
+                                <h2 class="text-2xl font-bold text-gray-800">Medical Prescription</h2>
+                                <div class="mt-2 text-sm text-gray-600">
+                                    <p><strong>Patient:</strong> John Doe | <strong>Age:</strong> 45 | <strong>Gender:</strong> Male</p>
+                                    <p><strong>Date:</strong> March 18, 2024 | <strong>Prescription ID:</strong> RX-2024-001</p>
+                                    <p><strong>Doctor:</strong> Dr. Rajesh Kumar | <strong>Specialty:</strong> Cardiologist</p>
+                                    <p><strong>Hospital:</strong> Apollo Hospital | <strong>License:</strong> MCI-12345</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">📋 Diagnosis</h3>
+                                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                                    <p class="text-red-800"><strong>Primary:</strong> Essential Hypertension (Stage 2)</p>
+                                    <p class="text-red-700"><strong>Secondary:</strong> Mild Hyperlipidemia</p>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">💊 Prescribed Medications</h3>
+                                <div class="space-y-4">
+                                    <div class="border rounded-lg p-4 bg-gray-50">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <h4 class="font-semibold text-gray-800">1. Amlodipine 5mg</h4>
+                                            <span class="text-sm text-blue-600 font-medium">Calcium Channel Blocker</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Dosage:</strong> 1 tablet once daily in the morning</p>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 30 days (with refills)</p>
+                                        <p class="text-sm text-gray-600"><strong>Instructions:</strong> Take with or without food. Do not stop abruptly.</p>
+                                    </div>
+                                    
+                                    <div class="border rounded-lg p-4 bg-gray-50">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <h4 class="font-semibold text-gray-800">2. Lisinopril 10mg</h4>
+                                            <span class="text-sm text-blue-600 font-medium">ACE Inhibitor</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Dosage:</strong> 1 tablet once daily</p>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 30 days (with refills)</p>
+                                        <p class="text-sm text-gray-600"><strong>Instructions:</strong> Take at the same time daily. Monitor for dry cough.</p>
+                                    </div>
+                                    
+                                    <div class="border rounded-lg p-4 bg-gray-50">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <h4 class="font-semibold text-gray-800">3. Atorvastatin 20mg</h4>
+                                            <span class="text-sm text-blue-600 font-medium">Statin</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Dosage:</strong> 1 tablet once daily at bedtime</p>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 30 days (with refills)</p>
+                                        <p class="text-sm text-gray-600"><strong>Instructions:</strong> Take with dinner. Avoid grapefruit juice.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">📝 Additional Instructions</h3>
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                                    <ul class="text-blue-800 text-sm space-y-1">
+                                        <li>• Monitor blood pressure daily and maintain a log</li>
+                                        <li>• Follow low-sodium diet (less than 2g sodium per day)</li>
+                                        <li>• Regular exercise: 30 minutes walking, 5 days a week</li>
+                                        <li>• Limit alcohol consumption</li>
+                                        <li>• Weight management - target BMI 18.5-24.9</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">⚠️ Warnings & Precautions</h3>
+                                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                                    <ul class="text-yellow-800 text-sm space-y-1">
+                                        <li>• Do not stop medications without consulting doctor</li>
+                                        <li>• Report any swelling, dizziness, or persistent cough</li>
+                                        <li>• Avoid sudden position changes to prevent dizziness</li>
+                                        <li>• Regular kidney function monitoring required</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="border-t pt-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">📅 Follow-up</h3>
+                                <p class="text-gray-600"><strong>Next Appointment:</strong> April 18, 2024</p>
+                                <p class="text-gray-600"><strong>Lab Tests Required:</strong> Lipid Profile, Kidney Function Test</p>
+                            </div>
+
+                            <div class="mt-6 text-center text-sm text-gray-500 border-t pt-4">
+                                <p>Dr. Rajesh Kumar, MD Cardiology</p>
+                                <p>Apollo Hospital | Phone: +91-9876543210</p>
+                                <p>This prescription is valid for 30 days from the date of issue</p>
+                            </div>
+                        </div>
+                    `
+                },
+                'Diabetes': {
+                    title: 'Diabetes Type 2 Treatment Prescription',
+                    content: `
+                        <div class="bg-white border rounded-lg p-6">
+                            <div class="text-center mb-6 border-b pb-4">
+                                <h2 class="text-2xl font-bold text-gray-800">Medical Prescription</h2>
+                                <div class="mt-2 text-sm text-gray-600">
+                                    <p><strong>Patient:</strong> John Doe | <strong>Age:</strong> 45 | <strong>Gender:</strong> Male</p>
+                                    <p><strong>Date:</strong> March 12, 2024 | <strong>Prescription ID:</strong> RX-2024-002</p>
+                                    <p><strong>Doctor:</strong> Dr. Priya Sharma | <strong>Specialty:</strong> Endocrinologist</p>
+                                    <p><strong>Hospital:</strong> Fortis Hospital | <strong>License:</strong> MCI-67890</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">📋 Diagnosis</h3>
+                                <div class="bg-orange-50 border border-orange-200 rounded-lg p-4">
+                                    <p class="text-orange-800"><strong>Primary:</strong> Type 2 Diabetes Mellitus (HbA1c: 8.2%)</p>
+                                    <p class="text-orange-700"><strong>Secondary:</strong> Diabetic Neuropathy (mild)</p>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">💊 Prescribed Medications</h3>
+                                <div class="space-y-4">
+                                    <div class="border rounded-lg p-4 bg-gray-50">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <h4 class="font-semibold text-gray-800">1. Metformin 500mg</h4>
+                                            <span class="text-sm text-blue-600 font-medium">Biguanide</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Dosage:</strong> 1 tablet twice daily with meals</p>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 30 days (with refills)</p>
+                                        <p class="text-sm text-gray-600"><strong>Instructions:</strong> Take with breakfast and dinner to reduce GI upset.</p>
+                                    </div>
+                                    
+                                    <div class="border rounded-lg p-4 bg-gray-50">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <h4 class="font-semibold text-gray-800">2. Glimepiride 2mg</h4>
+                                            <span class="text-sm text-blue-600 font-medium">Sulfonylurea</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Dosage:</strong> 1 tablet once daily before breakfast</p>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 30 days (with refills)</p>
+                                        <p class="text-sm text-gray-600"><strong>Instructions:</strong> Monitor for hypoglycemia. Carry glucose tablets.</p>
+                                    </div>
+                                    
+                                    <div class="border rounded-lg p-4 bg-gray-50">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <h4 class="font-semibold text-gray-800">3. Sitagliptin 100mg</h4>
+                                            <span class="text-sm text-blue-600 font-medium">DPP-4 Inhibitor</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Dosage:</strong> 1 tablet once daily</p>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 30 days (with refills)</p>
+                                        <p class="text-sm text-gray-600"><strong>Instructions:</strong> Can be taken with or without food.</p>
+                                    </div>
+                                    
+                                    <div class="border rounded-lg p-4 bg-gray-50">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <h4 class="font-semibold text-gray-800">4. Pregabalin 75mg</h4>
+                                            <span class="text-sm text-blue-600 font-medium">Neuropathy Treatment</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Dosage:</strong> 1 capsule twice daily</p>
+                                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 30 days</p>
+                                        <p class="text-sm text-gray-600"><strong>Instructions:</strong> For diabetic neuropathy. May cause drowsiness.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">🍽️ Dietary Plan</h3>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <ul class="text-green-800 text-sm space-y-1">
+                                        <li>• Carbohydrate counting: 45-60g per meal</li>
+                                        <li>• High fiber foods: vegetables, whole grains</li>
+                                        <li>• Lean proteins: fish, chicken, legumes</li>
+                                        <li>• Avoid sugary drinks and processed foods</li>
+                                        <li>• Regular meal timing - 3 meals + 2 snacks</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">📊 Blood Sugar Monitoring</h3>
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                                    <ul class="text-blue-800 text-sm space-y-1">
+                                        <li>• Check blood sugar 4 times daily (before meals + bedtime)</li>
+                                        <li>• Target: Fasting 80-130 mg/dL, Post-meal < 180 mg/dL</li>
+                                        <li>• Maintain blood sugar log book</li>
+                                        <li>• HbA1c target: < 7%</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="border-t pt-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">📅 Follow-up</h3>
+                                <p class="text-gray-600"><strong>Next Appointment:</strong> April 12, 2024</p>
+                                <p class="text-gray-600"><strong>Lab Tests Required:</strong> HbA1c, Kidney Function, Lipid Profile</p>
+                            </div>
+
+                            <div class="mt-6 text-center text-sm text-gray-500 border-t pt-4">
+                                <p>Dr. Priya Sharma, MD Endocrinology</p>
+                                <p>Fortis Hospital | Phone: +91-9876543211</p>
+                                <p>This prescription is valid for 30 days from the date of issue</p>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+
+            const defaultContent = `
+                <div class="bg-white border rounded-lg p-6 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📝</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800 mb-2">${prescriptionType} Prescription</h2>
+                    <p class="text-gray-600 mb-4">Detailed prescription content would be displayed here.</p>
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <p class="text-green-800 text-sm">This is a sample prescription viewer. In a real application, this would display the complete prescription with medications, dosages, instructions, and doctor's recommendations.</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('prescriptionViewerTitle').textContent = prescriptionData[prescriptionType]?.title || `${prescriptionType} Prescription`;
+            document.getElementById('prescriptionViewerContent').innerHTML = prescriptionData[prescriptionType]?.content || defaultContent;
+            document.getElementById('prescriptionViewerModal').classList.remove('hidden');
+        }
+
+        function closePrescriptionViewer() {
+            document.getElementById('prescriptionViewerModal').classList.add('hidden');
+        }
+
+        function downloadPrescription(filename) {
+            // Simulate file download
+            showMessage(`Downloading ${filename}...`, 'info');
+            
+            // In a real application, this would trigger an actual file download
+            setTimeout(() => {
+                showMessage(`${filename} downloaded successfully!`, 'success');
+            }, 1500);
+        }
+
+        function downloadAllPrescriptions() {
+            showMessage('Preparing all prescriptions for download...', 'info');
+            
+            setTimeout(() => {
+                showMessage('All prescriptions downloaded as Doctor_Prescriptions_2024.zip', 'success');
+                closePrescriptionsModal();
+            }, 2000);
+        }
+
+        function showMessage(text, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${
+                type === 'success' ? 'bg-green-100 text-green-800 border border-green-200' :
+                type === 'info' ? 'bg-blue-100 text-blue-800 border border-blue-200' :
+                'bg-gray-100 text-gray-800 border border-gray-200'
+            }`;
+            messageDiv.textContent = text;
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 3000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9929ceb8b16f42ed',t:'MTc2MTE0NDYzMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
